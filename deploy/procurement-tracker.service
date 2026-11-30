@@ -1,0 +1,16 @@
+[Unit]
+Description=Supplier Order & Procurement Tracker API
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/procurement-tracker
+EnvironmentFile=/home/ubuntu/procurement-tracker/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
